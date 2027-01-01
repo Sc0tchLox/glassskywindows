@@ -11,15 +11,33 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet test tests/GlassSky.Tests -c Release
       - run: dotnet publish src/GlassSky.App -c Release -r win-x64 --self-contained -o publish
-      - name: Smoke test (the app starts and exits cleanly)
+      - name: Smoke test (modules run, screenshots, clean exit)
         shell: pwsh
         run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          New-Item -ItemType Directory shots | Out-Null
+          function Shot($name) {
+            $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $img = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($img)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $img.Save("$pwd/shots/$name.png"); $g.Dispose(); $img.Dispose()
+          }
+          (New-Object -ComObject Shell.Application).MinimizeAll()
           $p = Start-Process ./publish/GlassSky.exe -ArgumentList '--smoke-test' -PassThru
+          Start-Sleep 5;  Shot '1-dock'
+          Start-Sleep 7;  Shot '2-sin-barra'
+          Start-Sleep 6;  Shot '3-ajustes'
           if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'GlassSky did not exit' }
-          if ($p.ExitCode -ne 0) { throw "Exit code $($p.ExitCode)" }
           $log = Get-Content "$env:LOCALAPPDATA/GlassSky/logs/*.log" -Raw
           $log
+          if ($p.ExitCode -ne 0) { throw "Exit code $($p.ExitCode)" }
           if ($log -notmatch 'GlassSky started' -or $log -match '\[(ERR|FTL)\]') { throw 'Errors in log' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: shots/
       - uses: actions/upload-artifact@v4
         with:
           name: GlassSky-win-x64

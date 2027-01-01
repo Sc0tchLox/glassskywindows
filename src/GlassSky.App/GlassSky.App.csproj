@@ -6,6 +6,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>GlassSky</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF001: ThemeMode is experimental. WFO0003: DPI is set in the manifest for WPF. -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <!-- Avoid WinForms/WPF type clashes; WinForms is only used for the tray icon. -->

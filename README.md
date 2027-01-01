@@ -2,8 +2,8 @@
 
 Personalización de escritorio para Windows 11. Uso personal.
 
-Estado: Fase 2 (base). Arranca en la bandeja, guarda ajustes y permite iniciar con Windows.
-Todavía no incluye temas, fondos, dock, widgets ni notch.
+Estado: Fase 3. Temas, fondo (animado, imagen o vídeo), dock y opción de ocultar la barra de tareas.
+Todavía no incluye widgets ni notch.
 
 ## Probar
 En GitHub: pestaña **Actions** → última ejecución → descarga `GlassSky-win-x64`.
