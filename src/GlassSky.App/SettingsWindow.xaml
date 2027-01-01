@@ -1,0 +1,11 @@
+<Window x:Class="GlassSky.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajustes de GlassSky" Width="420" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24">
+        <CheckBox x:Name="AutostartBox" Content="Iniciar con Windows" Click="OnAutostartClick" />
+        <Button Content="Abrir carpeta de registros" Margin="0,16,0,0" Padding="12,6"
+                HorizontalAlignment="Left" Click="OnOpenLogsClick" />
+    </StackPanel>
+</Window>

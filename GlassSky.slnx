@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GlassSky.App/GlassSky.App.csproj" />
+    <Project Path="src/GlassSky.Core/GlassSky.Core.csproj" />
+    <Project Path="src/GlassSky.Data/GlassSky.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GlassSky.Tests/GlassSky.Tests.csproj" />
+  </Folder>
+</Solution>

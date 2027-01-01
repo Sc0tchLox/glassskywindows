@@ -1,0 +1,26 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/GlassSky.Tests -c Release
+      - run: dotnet publish src/GlassSky.App -c Release -r win-x64 --self-contained -o publish
+      - name: Smoke test (the app starts and exits cleanly)
+        shell: pwsh
+        run: |
+          $p = Start-Process ./publish/GlassSky.exe -ArgumentList '--smoke-test' -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'GlassSky did not exit' }
+          if ($p.ExitCode -ne 0) { throw "Exit code $($p.ExitCode)" }
+          $log = Get-Content "$env:LOCALAPPDATA/GlassSky/logs/*.log" -Raw
+          $log
+          if ($log -notmatch 'GlassSky started' -or $log -match '\[(ERR|FTL)\]') { throw 'Errors in log' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlassSky-win-x64
+          path: publish/
